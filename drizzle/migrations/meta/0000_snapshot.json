@@ -1,5 +1,5 @@
 {
-  "id": "407bc823-d71e-451a-ad19-5c86d677110b",
+  "id": "b182112e-3cc1-4f60-b399-d1121f9eb57c",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -14,8 +14,8 @@
           "primaryKey": true,
           "notNull": true
         },
-        "createdAt": {
-          "name": "createdAt",
+        "created_at": {
+          "name": "created_at",
           "type": "date",
           "primaryKey": false,
           "notNull": true
@@ -69,8 +69,8 @@
           "primaryKey": false,
           "notNull": true
         },
-        "createdAt": {
-          "name": "createdAt",
+        "created_at": {
+          "name": "created_at",
           "type": "date",
           "primaryKey": false,
           "notNull": true

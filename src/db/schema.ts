@@ -1,6 +1,6 @@
 import { date, integer, pgEnum, pgTable, text } from "drizzle-orm/pg-core";
 
-const createdAt = date({ mode: "date" }).notNull();
+const createdAt = date("created_at", { mode: "date" }).notNull();
 
 export const usersTable = pgTable("projects", {
 	id: integer().primaryKey().generatedAlwaysAsIdentity(),
