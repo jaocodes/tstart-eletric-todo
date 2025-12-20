@@ -17,10 +17,7 @@ const config = defineConfig({
     tailwindcss(),
     tanstackStart(),
     viteReact(),
-  ],
-  optimizeDeps: {
-    exclude: ["@electric-sql/pglite"],
-  }
+  ]
 })
 
 export default config

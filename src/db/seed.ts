@@ -53,3 +53,5 @@ export async function seed() {
 		console.error("❌ Erro durante o seed:", error);
 	}
 }
+
+seed();

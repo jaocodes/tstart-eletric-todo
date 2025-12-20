@@ -1,10 +1,13 @@
-import { PGlite } from "@electric-sql/pglite";
-import { drizzle } from "drizzle-orm/pglite";
+import { SQL } from "bun";
+import { drizzle } from "drizzle-orm/bun-sql";
+import * as schema from "./schema";
 
-const dbName = import.meta.env.VITE_IDB_NAME;
+const globalForDb = globalThis as unknown as {
+	conn: SQL | undefined;
+};
 
-export const client = new PGlite(dbName);
+const client = globalForDb.conn ?? new SQL(process.env.DATABASE_URL!);
 
-export const db = drizzle({ client, casing: "snake_case" });
+if (process.env.NODE_ENV !== "production") globalForDb.conn = client;
 
-export type DB = typeof db;
+export const db = drizzle({ client, casing: "snake_case", schema });
